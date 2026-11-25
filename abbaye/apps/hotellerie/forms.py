@@ -445,10 +445,14 @@ class ParloirForm(forms.ModelForm):
             ('Salle de projection', 'Projection'),
         ],
     )
-    repas_apporte = forms.BooleanField(
+    repas_apporte = forms.ChoiceField(
+        choices=[
+            (False, 'Repas à fournir'),
+            (True, 'Repas apporté'),
+        ],
+        initial=False,
+        widget=forms.RadioSelect,
         required=False,
-        label='Repas apporté',
-        label_suffix='',
     )
     mange_refectoire = forms.BooleanField(
         required=False,

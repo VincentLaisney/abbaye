@@ -104,7 +104,7 @@
                     {{ parloir.moines_string }} + 
                 {% endif %}
                 {{ parloir.nombre }}
-                {% if parloir.repas_apporte %} (repas apporté){% endif %}
+                {% if parloir.repas_apporte %} (repas apporté) {% else %} (repas à fournir) {% endif %}
                 [{{ parloir.parloir }}]
             </p>
         </div>
@@ -214,7 +214,7 @@
                     {{ parloir.moines_string }} + 
                 {% endif %}
                 {{ parloir.nombre }}
-                {% if parloir.repas_apporte %} (repas apporté){% endif %}
+                {% if parloir.repas_apporte %} (repas apporté) {% else %} (repas à fournir) {% endif %}
                 [{{ parloir.parloir }}]
             </p>
         </div>
