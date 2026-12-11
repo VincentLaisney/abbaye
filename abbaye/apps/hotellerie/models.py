@@ -10,6 +10,12 @@ class Personne(models.Model):
     """ Personne model. """
     class Meta:
         ordering = ['nom', 'prenom', 'last_modified']
+        indexes = [
+            models.Index(
+                fields=['nom', 'prenom'],
+                name='nom_prenom',
+            ),
+        ]
 
     nom = models.CharField(
         max_length=255,
@@ -152,7 +158,7 @@ class Sejour(models.Model):
         to=Personne,
         on_delete=models.CASCADE,
     )
-    sejour_du = models.DateField()
+    sejour_du = models.DateField(db_index=True)
     sejour_au = models.DateField()
     repas_du = models.CharField(
         max_length=25,
@@ -268,7 +274,7 @@ class Parloir(models.Model):
         on_delete=models.CASCADE,
         related_name='parloir_personne_3',
     )
-    date = models.DateField()
+    date = models.DateField(db_index=True)
     REPAS_NAMES = [
         ('Non défini', '---------'),
         ('Petit déjeuner', 'Petit déjeuner'),
@@ -309,6 +315,9 @@ class Parloir(models.Model):
         auto_now=True,
     )
 
+    def date_string(self):
+        return self.date.strftime("%Y-%m-%d")
+
     def moines_string(self):
         """ Returns the monks concerned by the parloir as a string. """
         moines = self.personne_1.__str__()
@@ -325,7 +334,7 @@ class Parloir(models.Model):
 
 class Retreat(models.Model):
     """ Retreat model. """
-    date_from = models.DateField()
+    date_from = models.DateField(db_index=True)
     duration = models.IntegerField()
 
     def date_to(self):

@@ -74,8 +74,8 @@ def pdf(request):
         '2': '0',
         '4': '1',
         '6': '2',
-        '9': '3',
-        '12': '4',
+        '8': '3',
+        '11': '4',
         '15': '5',
         '17': '6',
     }
@@ -198,13 +198,13 @@ def pdf(request):
         if date.weekday() == 6:
             # TODO: if mode 'full'…
             if re.search('^tp_', data['ref']):
-                tex += "\\TitreB{Vidi aquam}\\Normal{(p. 71).}\\par\n"
+                tex += "\\TitreB{Vidi aquam}\\Normal{(p. 92).}\\par\n"
             elif re.search('^adv_', data['ref']) or re.search('^qua_', data['ref']):
-                tex += "\\TitreB{Asperges me II}\\Normal{(p. 71).}\\par\n"
+                tex += "\\TitreB{Asperges me II}\\Normal{(p. 91).}\\par\n"
             elif date.day < 8 or data['rang'] in ['Fête', 'Solennité']:
-                tex += "\\TitreB{Asperges me}\\Normal{(p. 70).}\\par\n"
+                tex += "\\TitreB{Asperges me}\\Normal{(p. 90).}\\par\n"
             else:
-                tex += "\\TitreB{Asperges me I}\\Normal{(p. 71).}\\par\n"
+                tex += "\\TitreB{Asperges me I}\\Normal{(p. 91).}\\par\n"
 
         # Tierce:
         # 2 novembre et défunts: pas d'antienne:
@@ -658,8 +658,8 @@ def pdf(request):
 
         # Canon:
         if mode == 'mg':
-            tex += "\\TitreB{Prière eucharistique n. 1}\\Normal{(p. 22).}\\par\n"
-            tex += "\\TitreB{Rites de communion~:}\\Normal{p. 41.}\\par\n"
+            tex += "\\TitreB{Prière eucharistique n. 1}\\Normal{(p. 56).}\\par\n"
+            tex += "\\TitreB{Rites de communion~:}\\Normal{p. 79.}\\par\n"
         else:
             tex += "\\Image{canon}{8cm}{3cm}\n"
             tex += "\\TitreA{{Prière eucharistique n. 1}}\n\\input{{{}livrets/data/ordinaire/canon.tex}}\n".format(
@@ -738,7 +738,7 @@ def pdf(request):
 
         # Conclusion:
         if mode == 'mg':
-            tex += "\\TitreB{Conclusion~:}{\\Normal{p. 47.}}\\par\n"
+            tex += "\\TitreB{Rite de conclusion~:}{\\Normal{p. 85.}}\\par\n"
         else:
             tex += "\\TitreB{{Conclusion~:}}\\input{{{}livrets/data/ordinaire/conclusion.tex}}\n".format(
                 settings.STATIC_ROOT,

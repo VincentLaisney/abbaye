@@ -108,6 +108,14 @@ $(document).ready(function () {
       [3, 'desc'],
       [4, 'desc'],
     ],
+    "columns": [
+      null,
+      null,
+      null,
+      {"type": "date"},
+      {"type": "html"},
+      null,
+    ],
     pageLength: 50,
     'language': {
       'info': 'Page <b>_PAGE_</b> sur <b>_PAGES_</b> - Total : <b>_MAX_</b> parloirs',

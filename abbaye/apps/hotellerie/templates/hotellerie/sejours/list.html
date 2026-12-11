@@ -16,7 +16,7 @@
     <h1 class="mb-3">Séjours</h1>
     <a href={% url 'hotellerie:sejours_create' %} class="btn btn-primary mb-5">Ajouter un séjour</a>
 
-    <table id="table-sejours" class="cell-border order-column hover w-100">
+    <table id="table-sejours" class="table table-hover">
         <thead>
             <tr class="text-center">
                 <th>Créé</th>
@@ -35,16 +35,11 @@
                         <table class="d-flex justify-content-center">
                             <tr>
                                 <td class="orange fw-bold text-end pe-1">
-                                    Le
                                     <span class="d-none">
                                         {{ sejour.created_at|date:"Ymd" }}{{ sejour.created_at|time:"His" }}
                                     </span><!-- Span not displayed, only to be able to sort dates. -->
                                 </td>
                                 <td class="text-start ps-1">{{ sejour.created_at|date:"d/m/Y" }}</td>
-                            </tr>
-                            <tr>
-                                <td class="orange fw-bold text-end pe-1">à</span>
-                                <td class="text-start ps-1">{{ sejour.created_at|time:"H:i:s" }}</td>
                             </tr>
                         </table>
                     </td>
@@ -52,16 +47,11 @@
                         <table class="d-flex justify-content-center">
                             <tr>
                                 <td class="orange fw-bold text-end pe-1">
-                                    Le
                                     <span class="d-none">
                                         {{ sejour.last_modified|date:"Ymd" }}{{ sejour.last_modified|time:"His" }}
                                     </span><!-- Span not displayed, only to be able to sort dates. -->
                                 </td>
                                 <td class="text-start ps-1">{{ sejour.last_modified|date:"d/m/Y" }}</td>
-                            </tr>
-                            <tr>
-                                <td class="orange fw-bold text-end pe-1">à</span>
-                                <td class="text-start ps-1">{{ sejour.last_modified|time:"H:i:s" }}</td>
                             </tr>
                         </table>
                     </td>
@@ -87,6 +77,6 @@
 
 {% block javascript %}
     {{ block.super }}
-    <script src={% static 'main/datatables/datatables.min.js'%}></script>
-    <script src={% static 'hotellerie/js/datatable-hotellerie.js' %}></script>
+    {% comment %} <script src={% static 'main/datatables/datatables.min.js'%}></script>
+    <script src={% static 'hotellerie/js/datatable-hotellerie.js' %}></script> {% endcomment %}
 {% endblock javascript %}

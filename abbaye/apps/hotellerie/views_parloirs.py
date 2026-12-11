@@ -13,7 +13,7 @@ from .models import Parloir
 @group_required('Hôtellerie')
 def list(request):
     """ List of Parloirs. """
-    parloirs = Parloir.objects.all().order_by('-date')
+    parloirs = Parloir.objects.all().order_by('-date')[:25]
     return render(request, 'hotellerie/parloirs/list.html', {'parloirs': parloirs})
 
 

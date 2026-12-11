@@ -16,7 +16,7 @@
     <h4>Personnes</h4>
     <a href={% url 'hotellerie:personnes_create' %} class="btn btn-primary mb-5">Ajouter une personne</a>
 
-    <table id="table-personnes" class="cell-border order-column hover w-100">
+    <table id="table-personnes" class="table table-hover">
         <thead>
             <tr class="text-center">
                 <th>Créé</th>
@@ -45,6 +45,6 @@
 
 {% block javascript %}
     {{ block.super }}
-    <script src={% static 'main/datatables/datatables.min.js'%}></script>
-    <script src={% static 'hotellerie/js/datatable-hotellerie.js' %}></script>
+    {% comment %} <script src={% static 'main/datatables/datatables.min.js'%}></script>
+    <script src={% static 'hotellerie/js/datatable-hotellerie.js' %}></script> {% endcomment %}
 {% endblock javascript %}
