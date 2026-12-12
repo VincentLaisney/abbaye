@@ -14,7 +14,7 @@ from .models import Retreat
 @group_required('Hôtellerie')
 def list(request):
     """ List of retreats. """
-    retreats = Retreat.objects.all().order_by('-date_from')[:25]
+    retreats = Retreat.objects.all().order_by('-date_from')[:50]
     return render(
         request,
         'hotellerie/retreats/list.html',

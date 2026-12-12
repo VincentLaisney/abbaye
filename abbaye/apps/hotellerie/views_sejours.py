@@ -17,7 +17,7 @@ from .models import Chambre, Sejour
 @group_required('Hôtellerie')
 def list(request):
     """ List view of Sejours. """
-    sejours = Sejour.objects.all().order_by('-sejour_du')[:25]
+    sejours = Sejour.objects.all().order_by('-sejour_du')[:100]
     return render(request, 'hotellerie/sejours/list.html', {'sejours': sejours})
 
 
